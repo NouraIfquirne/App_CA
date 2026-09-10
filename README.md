@@ -36,7 +36,7 @@ npm run dev
 
 App : `http://localhost:5173`
 
-Compte par défaut (premier démarrage) : `admin` / `admin123`
+Compte par défaut (premier démarrage) : `admin` / `damane123`
 
 ## Configuration
 
