@@ -1,0 +1,57 @@
+@startuml 01-classes-backend-controllers
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam dpi 150
+title Backend — Contrôleurs et sécurité
+
+package "controller" {
+  class AuthController {
+    + login(LoginRequestDTO): LoginResponseDTO
+    + me(): UserInfoDTO
+    + changePassword(ChangePasswordRequestDTO)
+  }
+  class DashboardController {
+    + getKpiGlobaux(...): KpiGlobalDTO
+    + getRepartition(axe, ...): List<RepartitionDTO>
+    + getEvolution(...): List<EvolutionDTO>
+    + getFiltresDetailDisponibles(exercice)
+    + getDetailPdv(exercice, ...): DetailPdvPageDTO
+    + getDetailGlobal(exercice, ...): DetailGlobalPageDTO
+    + getComparaisonProduits(...)
+  }
+}
+
+package "security" {
+  class JwtAuthFilter {
+    + doFilterInternal(...)
+  }
+  class JwtUtil {
+    + genererToken(nom): String
+    + extraireNomUtilisateur(token): String
+    + estTokenValide(token, nom): boolean
+  }
+  class CustomUserDetailsService {
+    + loadUserByUsername(nom): UserDetails
+  }
+}
+
+package "config" {
+  class SecurityConfig {
+    + securityFilterChain()
+    + passwordEncoder()
+  }
+  class AuthBootstrap {
+    + run()
+  }
+}
+
+AuthController --> JwtUtil
+AuthController ..> UtilisateurRepository : utilise
+DashboardController --> DashboardService : utilise
+JwtAuthFilter --> JwtUtil
+JwtAuthFilter --> CustomUserDetailsService
+SecurityConfig ..> JwtAuthFilter
+AuthBootstrap ..> UtilisateurRepository
+
+@enduml

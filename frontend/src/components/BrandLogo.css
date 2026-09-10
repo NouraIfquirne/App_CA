@@ -1,0 +1,18 @@
+.brand-logo-img {
+  display: block;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-logo-img--sidebar {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+}
+
+.brand-logo-img--login {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 12px;
+}

@@ -1,0 +1,92 @@
+.detail-global-table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.detail-global-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.detail-global-table th {
+  background: var(--dc-navy);
+  color: #ffffff;
+  text-align: center;
+  padding: 8px 10px;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.detail-global-table th.detail-global-sub {
+  background: #2a2668;
+  font-size: 11px;
+  text-align: right;
+}
+
+.detail-global-mois-header {
+  border-left: 2px solid rgba(255, 255, 255, 0.25);
+}
+
+.detail-global-total-header {
+  border-left: 2px solid rgba(255, 255, 255, 0.4);
+  background: #1a1748;
+}
+
+.detail-global-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-text);
+}
+
+.detail-global-table td.num {
+  text-align: right;
+}
+
+.detail-global-total-cell {
+  background: #f4f6fa;
+  font-weight: 600;
+}
+
+.detail-global-table tr:hover td {
+  background: #f8f9fc;
+}
+
+.detail-global-total-row td {
+  background: #eef1f6;
+  border-top: 2px solid var(--dc-navy);
+  font-weight: 700;
+}
+
+.detail-global-total-label {
+  color: var(--dc-navy);
+}
+
+.detail-mode-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.detail-mode-tab {
+  background: #ffffff;
+  border: 1px solid var(--dc-border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.detail-mode-tab.active {
+  background: var(--dc-navy);
+  color: #ffffff;
+  border-color: var(--dc-navy);
+}
+
+.detail-mode-tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,53 @@
+.chart-card {
+  background: var(--dc-surface);
+  border-radius: 12px;
+  border: 1px solid var(--dc-border);
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+
+.chart-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--dc-text);
+  margin-bottom: 10px;
+}
+.evo-comp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.evo-comp-toggle {
+  display: flex;
+  border: 1px solid var(--dc-border);
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.evo-comp-toggle button {
+  background: #fff;
+  border: none;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dc-text-muted);
+  cursor: pointer;
+}
+
+.evo-comp-toggle button.actif {
+  background: var(--dc-navy);
+  color: #fff;
+}
+
+.evo-comp-selecteurs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 16px;
+}
+
+.evo-comp-paire {
+  display: flex;
+  gap: 6px;
+}

@@ -1,0 +1,34 @@
+:root {
+  --dc-navy: #211E5E;
+  --dc-navy-light: #2E2A72;
+  --dc-gold: #F5B301;
+  --dc-gold-light: #FBC94C;
+  --dc-white: #FFFFFF;
+
+  --dc-bg: #F5F6FA;
+  --dc-surface: #FFFFFF;
+  --dc-border: #E5E7EB;
+
+  --dc-text: #2B2B2B;
+  --dc-text-muted: #6B7280;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--dc-bg);
+}
+
+.auth-chargement {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dc-text-muted);
+  font-size: 14px;
+}

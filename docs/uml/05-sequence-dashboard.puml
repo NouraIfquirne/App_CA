@@ -1,0 +1,23 @@
+@startuml 05-sequence-dashboard
+skinparam dpi 150
+title Séquence — Dashboard KPI
+
+actor Utilisateur
+participant "Dashboard.jsx" as Dash
+participant "apiClient" as API
+participant "JwtAuthFilter" as Filtre
+participant "DashboardController" as DC
+participant "DashboardService" as DS
+database "t_ca_transactions" as DB
+
+Utilisateur -> Dash : Chercher (filtres)
+Dash -> API : GET /dashboard/kpi + JWT
+API -> Filtre : valider token
+Filtre -> DC : getKpiGlobaux()
+DC -> DS : getKpiGlobaux()
+DS -> DB : SUM(ca_ttc), COUNT(shop_id)
+DB --> DS : agrégats
+DS --> Dash : KpiGlobalDTO
+Dash -> Utilisateur : affiche KPI
+
+@enduml

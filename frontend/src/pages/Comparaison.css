@@ -1,0 +1,51 @@
+.comparaison-table-wrapper {
+  overflow-x: auto;
+}
+
+.comparaison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.comparaison-table th,
+.comparaison-table td {
+  padding: 8px 10px;
+  border: 1px solid var(--dc-border);
+  text-align: right;
+}
+
+.comparaison-table th {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.comparaison-table th.groupe-n1 { background: #dfb92e; }
+.comparaison-table th.groupe-n { background: var(--dc-navy); }
+.comparaison-table th.groupe-evo { background: #888f98; }
+
+.libelle-cell {
+  text-align: left !important;
+  font-weight: 500;
+  color: var(--dc-text);
+}
+
+.comparaison-table tbody tr:nth-child(even) {
+  background: #F8F9FC;
+}
+
+.ligne-total td {
+  font-weight: 700;
+  background: #EEF1F6;
+  border-top: 2px solid var(--dc-navy);
+}
+.filter-checkbox label {
+  display: flex;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--dc-text);
+  cursor: pointer;
+  padding-bottom: 6px;
+}

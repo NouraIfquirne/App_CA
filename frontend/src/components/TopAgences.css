@@ -1,0 +1,41 @@
+.agences-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.agences-table td {
+  padding: 9px 4px;
+  border-bottom: 1px solid var(--dc-border);
+  color: var(--dc-text);
+}
+
+.agences-table tr:last-child td {
+  border-bottom: none;
+}
+
+.rank-cell {
+  display: flex;
+  align-items: center;
+}
+
+.rank-badge {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(33, 30, 94, 0.08);
+  color: var(--dc-navy);
+  font-size: 10.5px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.ca-cell {
+  text-align: right;
+  font-weight: 700;
+  color: var(--dc-navy);
+}

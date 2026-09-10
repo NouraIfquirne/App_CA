@@ -1,0 +1,122 @@
+.reseau-charts-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.reseau-chart-panel {
+  min-width: 0;
+}
+
+.reseau-chart-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dc-text-muted);
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.reseau-chart-panel-pie {
+  border-left: 1px solid var(--dc-border);
+  padding-left: 20px;
+}
+
+.reseau-pie-wrap {
+  position: relative;
+  height: 220px;
+}
+
+.reseau-pie-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.reseau-pie-center-label {
+  display: block;
+  font-size: 10px;
+  color: var(--dc-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.reseau-pie-center-value {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dc-navy);
+}
+
+.reseau-pie-legend {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.reseau-pie-legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0;
+  font-size: 12px;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.reseau-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.reseau-legend-label {
+  flex: 1;
+  color: var(--dc-text);
+}
+
+.reseau-legend-pct {
+  font-weight: 700;
+  color: var(--dc-navy);
+  min-width: 44px;
+  text-align: right;
+}
+
+.reseau-chart-tooltip {
+  background: #ffffff;
+  border: 1px solid var(--dc-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 12px;
+  box-shadow: 0 4px 14px rgba(33, 30, 94, 0.12);
+}
+
+.reseau-chart-tooltip-title {
+  font-weight: 700;
+  color: var(--dc-navy);
+  margin: 0 0 6px 0;
+}
+
+.reseau-chart-tooltip p {
+  margin: 2px 0;
+  color: var(--dc-text);
+}
+
+@media (max-width: 960px) {
+  .reseau-charts-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .reseau-chart-panel-pie {
+    border-left: none;
+    padding-left: 0;
+    border-top: 1px solid var(--dc-border);
+    padding-top: 16px;
+  }
+}

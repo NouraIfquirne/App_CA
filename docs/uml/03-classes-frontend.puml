@@ -1,0 +1,45 @@
+@startuml 03-classes-frontend
+skinparam shadowing false
+skinparam dpi 150
+title Frontend React — Pages et composants
+
+package "pages" {
+  class Login
+  class Dashboard
+  class AnalyseTemporelle
+  class AnalyseGeographique
+  class Produits
+  class Comparaison
+  class Rapports
+  class DetailPdvA
+  class DetailPdvAMoins1
+}
+
+package "components" {
+  class FilterBar
+  class DetailPdvPage
+  class EvolutionComparativeChart
+  class RouteProtegee
+}
+
+package "context" {
+  class FiltresContext
+  class CacheContext
+}
+
+package "services" {
+  class apiClient
+  class authService
+}
+
+DetailPdvA --> DetailPdvPage : config exercice A
+DetailPdvAMoins1 --> DetailPdvPage : config exercice A_M1
+Dashboard --> FilterBar
+Dashboard --> FiltresContext
+Dashboard --> apiClient
+AnalyseTemporelle --> EvolutionComparativeChart
+EvolutionComparativeChart --> apiClient
+Login --> authService
+apiClient --> authService
+
+@enduml

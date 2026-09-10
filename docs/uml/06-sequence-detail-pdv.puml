@@ -1,0 +1,24 @@
+@startuml 06-sequence-detail-pdv
+skinparam dpi 150
+title Séquence — Détail PDV (exercice A_M1)
+
+actor Utilisateur
+participant "DetailPdvPage" as Comp
+participant "apiClient" as API
+participant "DashboardService" as DS
+database "t_ca_transactions" as DB
+
+== Filtres ==
+Comp -> API : GET /filtres-detail?exercice=A_M1
+API -> DS : getFiltresDetailDisponibles()
+DS -> DB : SELECT DISTINCT (année N-1)
+DB --> Comp : listes shop, produit, flag...
+
+== Recherche ==
+Utilisateur -> Comp : Chercher
+Comp -> API : GET /detail-pdv?exercice=A_M1\n&dateDebut & dateFin & page=0
+API -> DS : getDetailPdv()
+DS -> DB : GROUP BY shop_id
+DB --> Comp : DetailPdvPageDTO
+
+@enduml

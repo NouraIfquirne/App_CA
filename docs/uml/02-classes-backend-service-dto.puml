@@ -1,0 +1,82 @@
+@startuml 02-classes-backend-service-dto
+allowmixing
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam dpi 150
+title Backend — Service métier, DTO et accès données
+
+class DashboardController <<controller>> {
+  + getKpiGlobaux(...)
+  + getDetailPdv(exercice, ...)
+  + getDetailGlobal(exercice, ...)
+}
+
+class DashboardService {
+  - entityManager: EntityManager
+  + getKpiGlobaux(...): KpiGlobalDTO
+  + getRepartitionPar(...): List<RepartitionDTO>
+  + getEvolutionJournaliere(...): List<EvolutionDTO>
+  + getFiltresDetailDisponibles(exercice)
+  + getDetailPdv(exercice, ...): DetailPdvPageDTO
+  + getDetailGlobal(exercice, ...): DetailGlobalPageDTO
+  + comparerPeriodes(...): ComparaisonPeriodeDTO
+  + getComparaisonProduits(...)
+  - resoudreFiltrePeriode(...)
+  - appliquerFiltrePeriodeSql(...)
+}
+
+package "dto" {
+  class KpiGlobalDTO
+  class EvolutionDTO
+  class RepartitionDTO
+  class DetailPdvPageDTO
+  class DetailPdvDTO
+  class DetailGlobalPageDTO
+  class FiltresDetailDisponiblesDTO
+  class ComparaisonProduitDTO
+  class LoginRequestDTO
+  class LoginResponseDTO
+}
+
+class Utilisateur <<entity>> {
+  - id: Long
+  - nomUtilisateur: String
+  - motDePasse: String
+  - actif: Boolean
+}
+
+interface UtilisateurRepository {
+  + findByNomUtilisateurAndActifTrue(nom)
+}
+
+package "MySQL dc_data" <<Database>> #EEEEEE {
+  class t_ca_transactions <<table>> {
+    reference_id
+    date_jour, annee, mois
+    shop_id, produit
+    ca_ttc, ca_ht
+  }
+  class commission_table_dp <<table>> {
+    Reference_ID
+    CMS_MAD, CMS_MAD_HT
+  }
+  class utilisateurs <<table>> {
+    nom_utilisateur
+    mot_de_passe
+  }
+}
+
+DashboardController ..> DashboardService : appelle
+
+DashboardService --> KpiGlobalDTO : retourne
+DashboardService --> DetailPdvPageDTO : retourne
+DashboardService --> DetailGlobalPageDTO : retourne
+
+DashboardService ..> t_ca_transactions : SQL natif\nSUM / GROUP BY
+DashboardService ..> commission_table_dp : jointures\n(rapport global)
+
+UtilisateurRepository --> Utilisateur
+UtilisateurRepository ..> utilisateurs : JPA
+
+@enduml

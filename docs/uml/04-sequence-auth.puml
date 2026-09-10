@@ -1,0 +1,25 @@
+@startuml 04-sequence-auth
+skinparam dpi 150
+title Séquence — Connexion JWT
+
+actor Utilisateur
+participant "Login.jsx" as FE
+participant "AuthController" as AC
+participant "AuthenticationManager" as AM
+participant "CustomUserDetailsService" as UDS
+database "utilisateurs" as DB
+participant "JwtUtil" as JWT
+
+Utilisateur -> FE : identifiant + mot de passe
+FE -> AC : POST /api/auth/login
+AC -> AM : authenticate()
+AM -> UDS : loadUserByUsername()
+UDS -> DB : SELECT utilisateur actif
+DB --> UDS : mot de passe BCrypt
+AM --> AC : OK
+AC -> JWT : genererToken()
+JWT --> AC : token JWT
+AC --> FE : 200 + LoginResponseDTO
+FE -> FE : stockage localStorage
+
+@enduml

@@ -1,0 +1,31 @@
+.page-header {
+  margin-bottom: 20px;
+}
+
+.page-subtitle {
+  font-size: 12.5px;
+  color: var(--dc-text-muted);
+  margin-top: 3px;
+}
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.two-col-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+}
+
+.filter-static-value {
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dc-navy);
+  background: #F5F6FA;
+  border-radius: 6px;
+  border: 1px solid var(--dc-border);
+}

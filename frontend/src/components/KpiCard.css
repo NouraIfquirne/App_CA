@@ -1,0 +1,31 @@
+.kpi-card {
+  background: var(--dc-surface);
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--dc-border);
+}
+
+.kpi-label {
+  font-size: 12px;
+  color: var(--dc-text-muted);
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dc-navy);
+}
+
+.kpi-trend {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.kpi-trend.positive {
+  color: #4ADE80;
+}
+
+.kpi-trend.neutral {
+  color: var(--dc-text-muted);
+}

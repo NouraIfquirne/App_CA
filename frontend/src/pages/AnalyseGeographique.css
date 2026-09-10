@@ -1,0 +1,64 @@
+.onglets-reseau {  display: flex;
+  gap: 10px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.onglet-btn {
+  background: #ffffff;
+  border: 1.5px solid;
+  border-radius: 8px;
+  padding: 9px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+
+.onglet-btn.actif {
+  color: #ffffff;
+}
+
+.onglet-btn:not(.actif):hover {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.reseau-export-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.reseau-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.reseau-card-header .chart-title {
+  margin: 0;
+}
+
+.reseau-export-png-btn {
+  background: #ffffff;
+  border: 1px solid var(--dc-border);
+  border-radius: 6px;
+  padding: 6px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--dc-navy);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.reseau-export-png-btn:hover:not(:disabled) {
+  background: #f5f6fa;
+}
+
+.reseau-export-png-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

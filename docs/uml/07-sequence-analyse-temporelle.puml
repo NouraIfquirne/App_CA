@@ -1,0 +1,87 @@
+@startuml 07-sequence-analyse-temporelle
+skinparam dpi 150
+skinparam shadowing false
+title Séquence — Module Analyse temporelle
+
+actor Utilisateur
+participant "AnalyseTemporelle.jsx" as Page
+participant "FilterBar +\nFiltresComparatifTemporel" as Filtres
+participant "EvolutionComparativeChart.jsx" as Chart
+participant "apiClient" as API
+participant "JwtAuthFilter" as Filtre
+participant "DashboardController" as DC
+participant "DashboardService" as DS
+database "t_ca_transactions" as DB
+
+== 1. Configuration (avant Chercher) ==
+Utilisateur -> Filtres : choisit mode\n(Deux mois / Deux années)
+Utilisateur -> Filtres : Période A et Période B\n+ filtres partagés\n(région, produit, société...)
+
+note over Page
+  Tant que l'utilisateur n'a pas cliqué
+  sur **Chercher** : pas d'appel API
+  (comparatifActif = null)
+end note
+
+== 2. Clic sur Chercher ==
+Utilisateur -> Filtres : Chercher
+Filtres -> Page : handleFiltresChange(filtres)
+Page -> Page : setFiltres(filtres)\nsetComparatifActif(brouillonComparatif)
+
+parallèle KPI synthèse
+  Page -> API : GET /dashboard/kpi\n?annee & mois & region...
+  API -> Filtre : valider JWT
+  Filtre -> DC : getKpiGlobaux()
+  DC -> DS : getKpiGlobaux()
+  DS -> DB : SUM(ca_ttc), COUNT(shop_id)
+  DB --> Page : KpiGlobalDTO
+  Page -> Utilisateur : affiche 4 cartes KPI
+end
+
+Page -> Chart : actif=true\ncomparatif={mode, anneeA, moisA...}
+
+== 3a. Mode « Deux mois » ==
+alt mode = "mois" (ex. Fév 2026 vs Fév 2025)
+
+  par appels parallèles
+    Chart -> API : GET /dashboard/evolution\n?annee=2026&mois=2&filtres...
+    API -> Filtre : JWT
+    Filtre -> DC : getEvolution()
+    DC -> DS : getEvolutionJournaliere(2026, 2, ...)
+    DS -> DB : GROUP BY date_jour\nSUM(ca_ttc)
+    DB --> Chart : List<EvolutionDTO>\n(jour 1..28/31)
+  and
+    Chart -> API : GET /dashboard/evolution\n?annee=2025&mois=2&filtres...
+    API -> DC -> DS -> DB
+    DB --> Chart : List<EvolutionDTO>
+  end
+
+  Chart -> Chart : fusionne par jour (1..31)\ncaA / caB
+  Chart -> Utilisateur : LineChart Recharts\n2 courbes superposées
+
+else mode = "annee" (ex. 2025 vs 2026)
+
+== 3b. Mode « Deux années » ==
+  par appels parallèles
+    Chart -> API : GET /dashboard/evolution-mensuelle\n?annee=2025
+    API -> DC : getEvolutionMensuelle(2025)
+    DC -> DS : getEvolutionMensuelle()
+    DS -> DB : GROUP BY mois\nSUM(ca_ttc)
+    DB --> Chart : List<EvolutionMensuelleDTO>
+  and
+    Chart -> API : GET /dashboard/evolution-mensuelle\n?annee=2026
+    API -> DC -> DS -> DB
+    DB --> Chart : List<EvolutionMensuelleDTO>
+  end
+
+  Chart -> Chart : fusionne par mois\n(Jan..Déc)
+  Chart -> Utilisateur : LineChart Recharts\n2 courbes annuelles
+
+end
+
+== 4. Export PNG (optionnel) ==
+Utilisateur -> Page : Export PNG
+Page -> Page : exporterElementPng()\n(html2canvas)
+Page -> Utilisateur : téléchargement\ntemporel_comparatif_*.png
+
+@enduml
